@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目 Agent</title>
+<style>
+:root{color-scheme:light;font:14px/1.6 "Inter","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#233b38;background:#f9fbfa;--line:#dce5e1;--muted:#536b65;--accent:#235e50}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}button,textarea,select{font:inherit}button,select,summary,a{cursor:pointer}button{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 12px;color:inherit}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid #267361;outline-offset:2px}a{color:var(--accent)}[hidden]{display:none!important}
+.error{color:#914626}.muted,small{color:var(--muted)}#runDetails{padding:4px 14px;background:#fff8eb;color:#805323;font-size:12px}#runDetails p{max-height:15vh;margin:2px 0;overflow:auto;overflow-wrap:anywhere}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}.scroll{overflow:auto;padding:15px;scrollbar-gutter:stable}.scroll h2{font-size:16px;margin:0 0 12px}.messages{flex:1;overflow:auto;min-height:0;padding:18px 14px;overscroll-behavior:contain;scrollbar-width:thin}.messages:empty:before{content:"你想先做什么？";display:block;text-align:center;margin:20vh 0 0;color:var(--muted)}
+.message{margin:0 0 18px;overflow-wrap:anywhere}.message strong{display:block;color:#3b5850;font-size:12px;margin-bottom:4px}.message p{margin:0;white-space:pre-wrap}.message.user{width:fit-content;max-width:91%;margin-left:auto;background:#e6f0ea;border:1px solid #d7e6dd;border-radius:13px 13px 3px 13px;padding:8px 12px}
+.receipts{margin:0 0 14px;border-left:2px solid #b5ccc0;padding:0 0 0 10px}.receipts summary{font-size:12px;color:var(--muted);padding:3px 0}.receipt-line{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#465e55;padding:6px 0;border-top:1px solid var(--line)}.jump{position:absolute;right:16px;bottom:132px;background:#fff;box-shadow:0 2px 8px #26382b20}
+.dock{padding:8px 12px 12px;background:#f9fbfa;border-top:1px solid var(--line)}.compose{padding:9px 10px 7px;background:white;border:1px solid #baccc3;border-radius:14px;box-shadow:0 2px 7px #2343350b}.compose:focus-within{border-color:#387661}.compose textarea{display:block;width:100%;resize:none;min-height:38px;max-height:112px;padding:2px;border:0;background:transparent;outline:none;line-height:1.5;color:inherit}.primary{color:white;background:var(--accent);border-color:var(--accent);font-weight:600}.model-link{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);margin:5px 2px 0;text-decoration:none}.model-link:hover{text-decoration:underline}
+.block{border:1px solid var(--line);border-radius:10px;background:white;margin:10px 0;padding:11px 12px}.block>summary{font-weight:600}.block summary span{font-weight:400;font-size:12px}.series-issues{padding-left:20px;overflow-wrap:anywhere}.series-table{overflow:auto;max-height:48vh}.series-table table{border-collapse:collapse;min-width:510px;font-size:13px}.series-table th,.series-table td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.series-table th{position:sticky;top:0;background:#f4f7f5}.series-table small{display:block}.rules select,.rules textarea{width:100%;border:1px solid #baccc3;border-radius:8px;padding:8px;background:white;color:inherit}.rules textarea{resize:vertical}.rules label{display:block;margin:8px 0 4px;font-weight:600}.actions{display:flex;gap:8px;margin-top:10px}
+</style>
+<style>
+.activity{margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.activity>small{display:block;font-size:12px;font-weight:600}
+.activity .preview{font-size:13px;line-height:1.65;overflow-wrap:anywhere;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.activity .receipts{margin:0}.earlier{font-size:12px;margin:6px 0}
+.model-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;margin-top:5px}.model-row .primary{margin-left:auto}
+.model-picker{display:inline-flex;align-items:center;position:relative;min-width:0;max-width:100%}
+.model-picker:after{content:"";position:absolute;right:8px;top:40%;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.model-picker select{appearance:none;field-sizing:content;min-width:80px;max-width:100%;height:28px;padding:2px 22px 2px 7px;border:0;border-radius:6px;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:600;text-overflow:ellipsis;cursor:pointer}
+.model-picker select:hover,.model-picker select:focus-visible{background:#e7eeea}.model-picker select:disabled{color:var(--muted);cursor:default}
+.model-hint{font-size:12px;color:var(--muted)}.model-hint:empty{display:none}
+.messages,.dock{padding-inline:max(14px,calc((100% - 840px)/2))}
+.agent-footer{display:flex;justify-content:flex-end;padding:0 12px 6px;background:#f9fbfa}
+.agent-footer button{border:0;background:transparent;color:var(--muted);font-size:12px}
+.compose-notice:empty{display:none}.compose-notice{margin:0 0 4px;color:var(--muted);font-size:13px}.compose-notice.error{color:#914626}
+dialog{border:1px solid var(--line);border-radius:14px;color:inherit;padding:0;width:min(480px,94vw);max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#162b2744}
+.dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:white;border-bottom:1px solid var(--line)}
+.dialog-head h2{font-size:17px;margin:0}.progress-settings{margin:0 15px 15px}.progress-settings>summary{cursor:pointer}
+dialog .scroll{overflow:visible}dialog .run-status{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<section class="view" id="chatView" aria-label="聊天">
+ <div id="messages" class="messages" aria-label="项目会话记录" tabindex="0"></div>
+ <button id="jump" class="jump" hidden>回到最新消息 ↓</button>
+ <div class="dock"><p id="chatNotice" class="compose-notice" role="status"></p><div class="compose">
+  <textarea id="text" rows="2" aria-label="你的消息" placeholder="告诉我哪里出错了，或发来需要检查的镜号。" title="Enter 发送，Shift+Enter 换行"></textarea>
+ <div class="model-row"><label class="model-picker"><select id="agentModel" aria-label="Agent 模型" title="为当前项目选择模型" disabled><option>读取模型中…</option></select></label>
+ <label class="model-picker"><select id="agentEffort" aria-label="思考强度" title="为当前项目和模型选择思考强度" disabled><option value="">接口默认</option></select></label>
+ <span id="modelHint" class="model-hint" role="status"></span><button class="primary" id="send" disabled>发送</button></div></div></div>
+ <footer class="agent-footer"><button id="openSettings" aria-haspopup="dialog">设置</button></footer>
+</section>
+<dialog id="agentSettings" aria-labelledby="settingsTitle">
+ <header class="dialog-head"><h2 id="settingsTitle">Agent 设置</h2><button id="closeSettings" autofocus>关闭</button></header>
+ <section id="rulesView" class="scroll rules"><div>
+ <label for="replyStyle">希望 Agent 怎么跟你说话？</label>
+ <textarea id="replyStyle" rows="3" maxlength="4000" placeholder="比如：一句话告诉我哪里做好了。"></textarea>
+ <button id="saveReply" disabled>保存说话方式</button><p id="replyStatus" role="status" class="muted"></p>
+ <label for="ruleStage">哪一步</label><select id="ruleStage"><option value="analysis">读剧本</option><option value="assets">找人物和道具</option><option value="relationships">看谁在哪一场</option><option value="storyboard">排镜头</option><option value="video_prompts">写视频说明</option></select>
+ <label for="skill">你希望怎么做？</label><textarea id="skill" rows="6" placeholder="比如：这一场只用固定镜头。"></textarea>
+ <div class="actions"><button class="primary" id="save" disabled>保存规则</button></div><p id="skillStatus" role="status" class="muted"></p>
+ <a class="model-link" href="/text-settings" target="_blank" rel="noopener">更换接口 · <span id="activeTextInterface">读取中…</span> ↗</a>
+</div></section>
+ <details class="progress-settings"><summary>查看任务进度</summary><section class="scroll" id="flowView"><p id="status" class="run-status" role="status"></p><div>
+ <button class="primary" id="workflow" disabled hidden>开始做</button>
+ <button id="refresh" disabled>刷新</button>
+ <details id="runDetails" hidden><summary>为什么停了？</summary><p id="runError"></p></details>
+ <details class="block" id="seriesCastPanel"><summary>剧里有谁 <span id="seriesCastSummary"></span></summary>
+ <p id="seriesCastStatus" class="muted"></p><ul id="seriesCastProgress" class="series-issues"></ul><div id="seriesCastTable" class="series-table"></div></details>
+ <p id="catalogProgress" class="muted" role="status"></p>
+ <details class="block" id="duplicatePanel" hidden><summary>哪些资料可能重复？</summary><ul id="duplicateList" class="series-issues"></ul></details>
+ <details class="block" id="seriesReviewPanel"><summary>人物和场景对了吗 <span id="seriesReviewSummary"></span></summary>
+ <p id="seriesReviewStatus" class="muted"></p><ul id="plainIssues" class="series-issues"></ul><details><summary>看详细记录</summary><ul id="seriesReviewIssues" class="series-issues"></ul><ul id="seriesReviewEpisodes" class="series-issues"></ul></details></details>
+</div></section></details>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const state = {skills: {}, drafts: new Map(), run: null, pending: false, ready: false, loadId: 0, seriesSnapshot: '', repairRevision: 0};
+const selected = () => new URLSearchParams(location.search).get('project_id') || '';
+const chatId = new URLSearchParams(location.search).get('chat_id') || 'main';
+const chatQuery = chatId==='main' ? '' : '?chat_id='+encodeURIComponent(chatId);
+const session = pid => '/api/session/' + encodeURIComponent(pid);
+const draftKey = () => JSON.stringify([selected(), $('ruleStage').value]);
+const workflowRun = run => run?.stage === 'workflow';
+const active = run => ['running', 'queued'].includes(run?.state);
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {...options, headers: {'Content-Type': 'application/json'}});
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw Error('无法读取服务响应（' + response.status + '）');
+  }
+  if (!response.ok) {
+    const detail = data.detail ?? data.error?.message;
+    throw Error(typeof detail === 'string' ? detail : detail ? JSON.stringify(detail) : '请求失败（' + response.status + '）');
+  }
+  return data;
+}
+
+function setStatus(id, message, error = false, showInChat = false) {
+  const element = $(id);
+  if (element.textContent !== message) element.textContent = message;
+  element.classList.toggle('error', error);
+  if(id==='status') {
+    const notice=$('chatNotice'), content=error||showInChat ? message : '';
+    if(notice.textContent!==content) notice.textContent=content;
+    notice.classList.toggle('error',error);
+  }
+}
+
+function updateControls() {
+  const available = Boolean(selected()) && state.ready;
+  $('refresh').disabled = !selected();
+  $('save').disabled = !available || state.pending;
+  $('replyStyle').disabled = !available;
+  $('saveReply').disabled = !available || state.savingReply || state.replyDraft === undefined;
+  $('skill').disabled = !available;
+  const busy = state.pending || state.savingModel || active(state.run);
+  $('agentModel').disabled = !available || busy || !state.canChooseModel;
+  $('agentEffort').disabled = !available || busy || !state.effectiveModel;
+  $('send').disabled = !available || !state.modelReady || busy || !$('text').value.trim();
+  $('workflow').disabled = !available || !state.modelReady || busy;
+  $('workflow').textContent = active(state.run) ? '正在做' : workflowRun(state.run) && ['unknown','failed','blocked','paused'].includes(state.run.state)
+    ? '接着做' : '开始做';
+}
+
+function showSkill() {
+  const content = state.drafts.get(draftKey()) ?? state.skills[$('ruleStage').value] ?? '';
+  if ($('skill').value !== content) $('skill').value = content;
+}
+
+function runElapsed(run) {
+  const created=run.created || '';
+  const utc=/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(created) ? created.replace(' ','T')+'Z' : created;
+  const start=run.activity_started_at ? run.activity_started_at*1000 : Date.parse(utc);
+  if(!Number.isFinite(start))return '';
+  const seconds=Math.max(0,Math.floor((Date.now()-start)/1000));
+  return '已运行 '+(seconds>=60 ? Math.floor(seconds/60)+' 分 ' : '')+seconds%60+' 秒';
+}
+
+function showRun(run) {
+  $('runDetails').hidden = !run?.error;
+  const reason = run?.error || '';
+  const explanation = /缺少分镜人物绑定规则/.test(reason) ? 'Agent 读取分镜人物绑定规则失败。'
+    : /FileNotFoundError/.test(reason) ? 'Agent 读取本地工作台文件失败。'
+    : /服务商拒绝.*思考强度/.test(reason) ? '当前接口拒绝了所选思考强度。'
+    : /连接|网络|Connection|timeout/i.test(reason) ? '接口连接中断，请检查接口状态。'
+    : /unreviewed_predecessors|前序/.test(reason) ? '前面有一步还要检查。'
+    : /连续八次/.test(reason) ? '试了几次，这一步还是没做好。'
+    : reason ? '这一步没做完，原因还要检查。' : '';
+  $('runError').textContent=explanation;
+  if (!run) {
+    setStatus('status', '还没开始。');
+    return;
+  }
+  if(active(run)) {
+    const status=run.state==='queued' ? '正在排队' : run.activity || 'Agent 正在处理';
+    const effort=effortLabels[run.reasoning_effort];
+    const parts=[run.activity_step,status,effort&&('思考强度 '+effort),
+      run.model_calls>0&&('第 '+run.model_calls+' 次模型调用'),runElapsed(run)];
+    setStatus('status',parts.filter(Boolean).join(' · '),false,true);
+    return;
+  }
+  const statuses = {completed:'这次的事做完了。',unknown:'任务停下来了。',failed:'这次没做成。',blocked:'任务遇到问题。',paused:'已暂停。',cancelled:'已经取消了。'};
+  const failed=['unknown','failed','blocked'].includes(run.state);
+  setStatus('status',failed&&explanation ? explanation : statuses[run.state] ?? '还要确认进度。',failed);
+}
+
+const stageWords={
+  analysis:['读剧本','剧本读完了'], assets:['找人物和道具','人物和道具整理好了'],
+  relationships:['看每场有哪些人','每场有哪些人已经记好了'],
+  storyboard:['排镜头','镜头排好了'], video_prompts:['写视频说明','视频说明写好了']
+};
+function shotSummary(review, segment) {
+  // Only use a shot list and total explicitly stated together for this segment.
+  const totals = new RegExp('\\bSEG' + segment + '\\s*(?:仅含|包含)(镜\\d+(?:、镜\\d+)*)，[^。；SEG\\d]{0,24}(\\d+(?:\\.\\d+)?)秒总长').exec(review);
+  if (!totals) return '';
+  return '，共' + totals[1].split('、').length + '个镜头，' + totals[2] + '秒';
+}
+
+function progressLines(records) {
+  const lines = [];
+  let pending;
+  for (const {content} of records) {
+    const stage = /^EP(\d+)\s*(?:SEG(\d+))?\s*·\s*(\w+)\s+(已写入|处理中)/.exec(content);
+    if (stage && Object.hasOwn(stageWords,stage[3])) {
+      const [,episode,segment,name,status] = stage;
+      const where = '第' + Number(episode) + '集' + (segment ? '第' + Number(segment) + '段' : '');
+      const words = stageWords[name];
+      if (status === '处理中') {
+        pending = where + '正在' + words[0] + '。';
+      } else {
+        const extra = name === 'video_prompts' && segment ? shotSummary(content, segment) : '';
+        lines.push(where + '的' + words[1] + extra + '。');
+        pending = null;
+      }
+      continue;
+    }
+    const fixed = /^EP(\d+)\s*· Agent 修正了前序阶段 (assets|relationships)/.exec(content);
+    if (fixed) lines.push('第' + Number(fixed[1]) + '集的' + (fixed[2] === 'assets' ? '人物或道具资料' : '场景资料') + '改好了。');
+    if (content.startsWith('流程停在当前阶段')) {
+      lines.push('这一步停下来了。可以点「进度」查看原因。');
+      pending = null;
+    }
+  }
+  if (pending) lines.push(pending);
+  return lines;
+}
+
+function syncJump() {
+  const box=$('messages');
+  $('jump').hidden=box.scrollHeight-box.clientHeight-box.scrollTop<80;
+}
+$('messages').addEventListener('scroll',syncJump,{passive:true});
+$('jump').onclick=()=>{ $('messages').scrollTop=$('messages').scrollHeight; };
+
+function renderMessages(messages) {
+  const root = $('messages');
+  const key = JSON.stringify(messages);
+  if (state.messageSnapshot === key) return;
+  const nearBottom = !root.children.length || root.scrollHeight - root.scrollTop - root.clientHeight < 60;
+  const expanded = new Set([...root.querySelectorAll('details[open]')].map(group=>group.dataset.start));
+  const limits=new Map([...root.querySelectorAll('details[data-limit]')].map(group=>[group.dataset.start,Number(group.dataset.limit)]));
+  const scroll = root.scrollTop;
+  state.messageSnapshot = key;
+  const fragment = document.createDocumentFragment();
+  for (let i=0;i<messages.length;) {
+    const message=messages[i];
+    if (message.role==='tool' || message.role==='system') {
+      const first=i;
+      while(i<messages.length && ['tool','system'].includes(messages[i].role)) i++;
+      const lines=progressLines(messages.slice(first,i));
+      if (!lines.length) continue;
+      const card=document.createElement('section');card.className='activity';
+      const preview=textNode('p',lines.pop());
+      preview.className='preview';card.append(preview);fragment.append(card);
+      if (!lines.length) continue;
+      const group=document.createElement('details');
+      group.className='receipts'; group.dataset.start=String(first);
+      const summary=textNode('summary','之前做了什么');
+      group.append(summary);
+      group.dataset.limit=String(limits.get(String(first)) || 20);
+      const populate=()=>{
+        if(!group.open || group.children.length>1)return;
+        const limit=Number(group.dataset.limit);
+        if(lines.length>limit){
+          const earlier=textNode('button','看更早的进度');earlier.className='earlier';
+          earlier.onclick=()=>{group.dataset.limit=String(limit+30);group.replaceChildren(summary);populate();};
+          group.append(earlier);
+        }
+        for(const line of lines.slice(-limit).reverse()) {
+          const row=textNode('div',line); row.className='receipt-line'; group.append(row);
+        }
+      };
+      group.open=expanded.has(String(first)); populate(); group.ontoggle=populate;
+      card.append(group); continue;
+    }
+    i++;
+    const entry = document.createElement('article');
+    entry.className = message.role==='user' ? 'message user' : 'message';
+    entry.append(textNode('strong',message.role==='user'?'你':'Agent'),textNode('p',message.content));
+    fragment.append(entry);
+  }
+  root.replaceChildren(fragment);
+  root.scrollTop = nearBottom ? root.scrollHeight : scroll;
+  syncJump();
+}
+
+function textNode(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+
+function renderSeriesCast(roster, progress) {
+  const characters = roster?.characters ?? [];
+  const episodes = progress?.episodes ?? [];
+  const counts = episodes.length ? `读了 ${episodes.filter(episode => episode.observed).length}/${episodes.length} 集` : '';
+  const pendingGrades = progress?.pending_grade_count ?? 0;
+  const missingSpeakers = progress?.missing_speaker_count ?? 0;
+  $('seriesCastSummary').textContent = roster?.ready ? characters.length+' 个角色' : counts;
+  let status = '正在通读原稿并核对跨集身份。';
+  if (!roster) status = '正在读取角色表。';
+  else if (roster.ready) status = '人物名单已经整理好了。';
+  else if (progress?.observations_ready) {
+    if (progress.unassigned) status = '还要看清哪些名字说的是同一个人。';
+    else if (missingSpeakers) status = '还有几句台词，要看看是谁说的。';
+    else if (progress.grade_review_ready && pendingGrades) status = '还要分清谁是主角，谁是配角。';
+    else status = '人物已经整理好，等最后检查。';
+  }
+  setStatus('seriesCastStatus', status);
+  const stages = $('seriesCastProgress');
+  stages.replaceChildren();
+  if (!roster?.ready) {
+    for (const episode of episodes) {
+      stages.append(textNode('li', `${episode.episode_id} · 已读 ${episode.read_pages.length}/${episode.page_count} 页 · 已核对 ${episode.complete_pages.length} 页 · ${episode.observation_count} 条观察`));
+    }
+  }
+  const wrapper = $('seriesCastTable');
+  wrapper.replaceChildren();
+  if (!characters.length) return;
+  const table = document.createElement('table');
+  table.setAttribute('aria-label', '全剧角色表');
+  const header = table.createTHead().insertRow();
+  for (const title of ['角色与身份', '原稿名与别名', '分级与理由', '集数与原文证据']) {
+    const cell = textNode('th', title);
+    cell.scope = 'col';
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  const modes = {onscreen: '出镜', voice: '发声', mentioned: '仅提及', uncertain: '待确认'};
+  const grades = {LEAD: '主角', IMPORTANT: '重要角色', ORDINARY: '普通角色', UNRESOLVED: '待核对'};
+  for (const character of characters) {
+    const row = body.insertRow();
+    const identity = row.insertCell();
+    identity.append(textNode('strong', character.name));
+    for (const text of [character.character_id, character.identity, character.uncertainty]) {
+      if (typeof text === 'string' && text.trim()) identity.append(textNode('small', text));
+    }
+    row.insertCell().textContent = (character.aliases ?? []).join('、');
+    const grade = row.insertCell();
+    grade.append(textNode('strong', grades[character.grade] ?? character.grade ?? ''));
+    if (character.grade_reason) grade.append(textNode('small', character.grade_reason));
+    const evidence = character.evidence ?? [];
+    const source = row.insertCell();
+    const byMode = new Map();
+    for (const item of evidence) {
+      if (!byMode.has(item.mode)) byMode.set(item.mode, new Set());
+      byMode.get(item.mode).add(item.episode_id);
+    }
+    for (const [mode, episodes] of byMode) source.append(textNode('div', `${modes[mode] ?? mode} ${[...episodes].join('、')}`));
+    if (!evidence.length) continue;
+    const details = document.createElement('details');
+    details.append(textNode('summary', `${evidence.length} 条原文证据`));
+    const list = document.createElement('ul');
+    for (const item of evidence) {
+      const location = [item.episode_id, typeof item.anchor === 'string' ? item.anchor : ''].filter(Boolean).join(' ');
+      list.append(textNode('li', `${location} ${item.quote ?? ''}`.trim()));
+    }
+    details.append(list);
+    source.append(details);
+  }
+  wrapper.append(table);
+}
+
+function renderSeriesReview(review) {
+  const findings = Object.entries(review?.issues_by_episode ?? {});
+  const summary = !review ? '' : review.passed ? '都对了' : findings.length ? '有地方要改' : '还要检查';
+  $('seriesReviewSummary').textContent = summary;
+  const pending = review?.pending_episodes ?? [];
+  const current = pending.find(id => review.episode_reviews?.[id]?.checked_count > 0);
+  const missingCount = Object.values(review?.missing_stage_receipts ?? {}).flat().length;
+  const messages = [];
+  if (!review) messages.push('正在打开检查结果');
+  if (pending.length) messages.push(`还有 ${pending.length} 集要检查`);
+  if (current) {
+    const item = review.episode_reviews[current];
+    const episode = /^EP\d+$/.test(current) ? '第'+Number(current.slice(2))+'集' : current;
+    messages.push(episode+'已查好 '+item.checked_count+' 项'+(item.item_count ? '，共 '+item.item_count+' 项' : ''));
+  }
+  if (missingCount) messages.push('要先把这一集的人物和场景整理好');
+  if (review?.passed) messages.push('每一集都检查好了');
+  if (review && !messages.length) messages.push('人物和场景整理好后，就能检查了');
+  setStatus('seriesReviewStatus', messages.join('。'));
+  const simple={role_tier_mismatch:'主角和配角没对上',unresolved_scene_bindings:'人物、衣服或地点还要核对',look_owner_mismatch:'衣服穿错人了',unknown_look_owner:'还不知道衣服是谁的',invalid_scene_reference:'场景里的资料没对上',scene_bindings_missing:'还没记下这场戏里有什么',identity_names_disagree:'人物名字没对上',nonvisual_character_marked_visible:'只听到声音的人被写进了画面'};
+  $('plainIssues').replaceChildren(...findings.map(([ep,rows])=>{
+    const label=/^EP\d+$/.test(ep)?'第'+Number(ep.slice(2))+'集':ep;
+    return textNode('li',label+'：'+[...new Set(rows.map(r=>simple[r.kind]||'有资料要再看一遍'))].join('；')+'。');
+  }));
+  const list = $('seriesReviewIssues');
+  list.replaceChildren();
+  const names = {invalid_scene_reference: '场次资产引用无效', scene_bindings_missing: '缺少场次绑定', unresolved_scene_bindings: '场次绑定有未决项',
+    look_owner_mismatch: '造型归属不匹配', unknown_look_owner: '造型所属角色未确认', role_tier_mismatch: '分级与角色表不一致',
+    identity_names_disagree: '身份或姓名与角色表不一致', nonvisual_character_marked_visible: '仅发声或提及的角色被标为出镜'};
+  for (const [episode, issues] of findings) {
+    for (const issue of issues) {
+      const details = typeof issue === 'string' ? [issue] : [issue.scene_id, issue.asset_id ?? issue.character_id,
+        issue.message ?? issue.finding ?? issue.reason ?? names[issue.kind] ?? issue.kind ?? issue.code];
+      list.append(textNode('li', [episode, ...details].filter(Boolean).join(' ')));
+    }
+  }
+  const episodes = $('seriesReviewEpisodes');
+  episodes.replaceChildren();
+  const statuses = {pending: '待复核', stale: '待重新复核', in_progress: '复核中', passed: '通过', needs_repair: '待修正'};
+  for (const [episode, entry] of Object.entries(review?.episode_reviews ?? {})) {
+    if (entry.status === 'pending') continue;
+    const label = `${episode} ${statuses[entry.status] ?? entry.status}`;
+    episodes.append(textNode('li', entry.receipt_id ? `${label} · 回执 ${entry.receipt_id}` : label));
+  }
+}
+
+function renderSeries(data) {
+  const key = JSON.stringify(data ?? null);
+  if (state.seriesSnapshot === key) return;
+  state.seriesSnapshot = key;
+  renderSeriesCast(data?.cast, data?.cast_progress);
+  const pairs=data?.duplicates ?? [];
+  $('duplicatePanel').hidden=!pairs.length;
+  $('duplicateList').replaceChildren(...pairs.map(p=>textNode('li',p.names.join(' / ')+(p.status==='same_mention'?'：原稿指向同一个人。':'：还要核对。'))));
+  const catalog=data?.catalog;
+  setStatus('catalogProgress',!catalog ? '' : catalog.ready ? '全剧的人物、造型、场景和道具已整理好。'
+    : data.cast?.ready ? '全剧清单还有 '+catalog.pending.length+' 集要整理。' : '先读完整个剧本，再整理全剧清单。');
+  renderSeriesReview(data?.review);
+}
+
+let seriesRequest = null;
+async function loadSeries(pid) {
+  if (seriesRequest?.pid === pid) return;
+  seriesRequest?.controller.abort();
+  const request = {pid, controller: new AbortController()};
+  seriesRequest = request;
+  try {
+    const data = await api(session(pid) + '/series', {signal: request.controller.signal});
+    if (selected() === pid && seriesRequest === request) renderSeries(data);
+  } catch (error) {
+    if (selected() !== pid || seriesRequest !== request || error.name === 'AbortError') return;
+    state.seriesSnapshot = '';
+    setStatus('seriesCastStatus', '角色表读取失败。' + error.message, true);
+    setStatus('seriesReviewStatus', '全剧资产复核读取失败。' + error.message, true);
+  } finally {
+    if (seriesRequest === request) seriesRequest = null;
+  }
+}
+
+async function load() {
+  const pid = selected();
+  if (!pid) return;
+  const loadId = ++state.loadId;
+  try {
+    const data = await api(session(pid)+chatQuery);
+    if (selected() !== pid || loadId !== state.loadId) return;
+    state.skills = data.skills;
+    state.repairRevision = data.repair_revision || 0;
+    const replyText = state.replyDraft ?? data.reply_style ?? '';
+    if ($('replyStyle').value !== replyText) $('replyStyle').value = replyText;
+    showSkill();
+    renderMessages(data.messages);
+    if ($('agentSettings').open) void loadSeries(pid);
+    const latest = data.runs.find(active) ?? data.runs[0];
+    state.run = latest;
+    state.ready = true;
+    showRun(latest);
+  } catch (error) {
+    if (selected() !== pid || loadId !== state.loadId) return;
+    setStatus('status', '读取失败。' + error.message, true);
+  }
+  updateControls();
+}
+
+function selectProject() {
+  ++state.loadId;
+  seriesRequest?.controller.abort();
+  seriesRequest = null;
+  state.skills = {};
+  state.run = null;
+  state.ready = false;
+  state.repairRevision = 0;
+  state.replyDraft = undefined;
+  $('replyStyle').value = '';
+  setStatus('replyStatus','');
+  showSkill();
+  renderMessages([]);
+  renderSeries(null);
+  setStatus('skillStatus', '');
+  setStatus('status', selected() ? '正在打开聊天…' : '先选一个剧本。');
+  updateControls();
+  return load();
+}
+
+async function submitRun(action, body, buttonText) {
+  const pid = selected();
+  ++state.loadId;
+  state.pending = true;
+  updateControls();
+  setStatus('status', '正在提交' + buttonText + '。',false,true);
+  try {
+    await api(session(pid) + '/' + action + chatQuery, {method: 'POST', body: JSON.stringify(body)});
+    if (selected() === pid) {
+      if(action==='message' && parent!==window && document.referrer){
+        parent.postMessage({type:'agent-chat-updated',projectId:pid,chatId},new URL(document.referrer).origin);
+      }
+      if (action === 'message' && $('text').value.trim() === body.text) {
+        $('text').value = '';
+        onInput();
+      }
+      state.run = {stage: action === 'workflow' ? 'workflow' : 'auto', state: 'running'};
+      showRun(state.run);
+      await load();
+    }
+  } catch (error) {
+    if (selected() === pid) setStatus('status', buttonText + '请求未完成。' + error.message, true);
+  } finally {
+    state.pending = false;
+    updateControls();
+  }
+}
+
+
+function selectStage(value) {
+  $('ruleStage').value=value;
+  storeDraft('stage',value);
+  showSkill();
+  setStatus('skillStatus', '');
+}
+$('ruleStage').onchange=()=>selectStage($('ruleStage').value);
+function storeDraft(field,value){
+  try { const key='r52-agent:'+selected()+':'+(field==='message' && chatId!=='main' ? chatId+':' : '')+field; if(value)sessionStorage.setItem(key,value);else sessionStorage.removeItem(key); }catch{}
+}
+function readDraft(field){
+  try{return sessionStorage.getItem('r52-agent:'+selected()+':'+(field==='message' && chatId!=='main' ? chatId+':' : '')+field)||'';}catch{return '';}
+}
+function sizeInput(){ const input=$('text'); input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,112)+'px'; }
+function onInput(){ sizeInput(); storeDraft('message',$('text').value); updateControls(); }
+$('text').oninput=onInput;
+$('text').addEventListener('keydown',event=>{
+  if(event.key==='Enter' && !event.shiftKey && !event.isComposing && event.keyCode!==229){
+    event.preventDefault(); if(!$('send').disabled)$('send').click();
+  }
+});
+$('openSettings').onclick=()=>{
+  $('agentSettings').showModal();
+  const pid=selected();
+  if (pid) void loadSeries(pid);
+};
+$('closeSettings').onclick=()=>$('agentSettings').close();
+$('agentSettings').onclose=()=>{
+  seriesRequest?.controller.abort();
+  seriesRequest = null;
+};
+$('text').value=readDraft('message');
+const savedStage=readDraft('stage');
+if([...$('ruleStage').options].some(option=>option.value===savedStage))selectStage(savedStage);
+sizeInput();
+$('skill').oninput = () => state.drafts.set(draftKey(), $('skill').value);
+$('replyStyle').oninput = () => {
+  state.replyDraft = $('replyStyle').value;
+  setStatus('replyStatus','');
+  updateControls();
+};
+$('saveReply').onclick = async () => {
+  const pid = selected();
+  const content = $('replyStyle').value;
+  state.savingReply = true;
+  updateControls();
+  try {
+    const saved = await api(session(pid) + '/reply-style', {method:'PUT', body:JSON.stringify({content})});
+    if (selected() === pid && state.replyDraft === content) {
+      ++state.loadId;
+      state.replyDraft = undefined;
+      $('replyStyle').value = saved.content;
+      setStatus('replyStatus',content.trim() ? '记住了。下次聊天就这样说。' : '换回原来的说话方式了。');
+    }
+  } catch {
+    if (selected() === pid) setStatus('replyStatus','还没保存，请再点一次。',true);
+  } finally {
+    state.savingReply = false;
+    updateControls();
+  }
+};
+$('refresh').onclick = load;
+$('workflow').onclick = () => submitRun('workflow', {}, '工作流');
+$('send').onclick = () => {
+  const text = $('text').value.trim();
+  if (text) submitRun('message', {text}, '消息');
+};
+$('save').onclick = async () => {
+  const pid = selected();
+  const key = draftKey();
+  const stage = $('ruleStage').value;
+  const content = $('skill').value;
+  state.pending = true;
+  ++state.loadId;
+  updateControls();
+  try {
+    await api(session(pid) + '/skill', {method: 'PUT', body: JSON.stringify({stage, content})});
+    if (state.drafts.get(key) === content) state.drafts.delete(key);
+    if (selected() === pid) state.skills[stage] = content;
+    if (key === draftKey()) setStatus('skillStatus', '项目阶段规则已保存。');
+  } catch (error) {
+    if (key === draftKey()) setStatus('skillStatus', '保存失败。' + error.message, true);
+  } finally {
+    state.pending = false;
+    updateControls();
+  }
+};
+
+async function refreshTextInterface() {
+  try {
+    const profile = await api('/api/active-text-interface');
+    setStatus('activeTextInterface', profile.id ? [profile.name, profile.model].filter(Boolean).join(' · ') : '尚未选择接口');
+  } catch (error) {
+    setStatus('activeTextInterface', '读取当前接口失败。' + error.message, true);
+  }
+}
+let menuRevision=0;
+const effortLabels={low:'Low',medium:'Medium',high:'High',xhigh:'Extra High',max:'Max',ultra:'Ultra'};
+function showModels(menu) {
+  const picker=$('agentModel'), effort=$('agentEffort'), options=menu.options;
+  const unavailable=menu.selected_id && !options.some(p=>p.id===menu.selected_id);
+  const fallback=menu.default_model ? menu.default_model+'（默认）' : '选择已验证的模型';
+  picker.replaceChildren(new Option(fallback,''));
+  for(const p of options) picker.add(new Option(p.label || p.model,p.id));
+  if(unavailable) {
+    const missing=new Option('请选择其他模型',menu.selected_id);
+    missing.disabled=true;
+    picker.add(missing);
+  }
+  picker.value=menu.selected_id || '';
+  state.canChooseModel=Boolean(options.length || menu.selected_id);
+  state.modelReady=menu.selected_id ? !unavailable : Boolean(menu.default_model);
+  state.effectiveModel=menu.effective_profile_id || null;
+  effort.replaceChildren(new Option('接口默认',''));
+  if(state.effectiveModel) {
+    for(const [value,label] of Object.entries(effortLabels)) {
+      const supported=(menu.reasoning_options||[]).includes(value);
+      const option=new Option(supported ? label+(value==='ultra'?'（需接口支持）':'') : label+'（此接口未提供）',value);
+      option.disabled=!supported;
+      effort.add(option);
+    }
+  }
+  effort.value=menu.reasoning_effort || '';
+  setStatus('modelHint',options.length ? '' : '请在接口设置添加并验证模型');
+  updateControls();
+}
+async function refreshModels() {
+  const pid=selected();
+  if(!pid || state.savingModel) return;
+  const revision=++menuRevision;
+  try {
+    const menu=await api(session(pid)+'/model');
+    if(revision===menuRevision) showModels(menu);
+  } catch {
+    if(revision===menuRevision) {
+      state.canChooseModel=false;
+      state.effectiveModel=null;
+      state.modelReady=false;
+      setStatus('modelHint','模型列表读取失败',true);
+      updateControls();
+    }
+  }
+}
+async function saveModelChoice(change){
+  const pid=selected();
+  if(!pid || state.savingModel) return;
+  ++menuRevision;
+  state.savingModel=true;
+  updateControls();
+  try {
+    showModels(await api(session(pid)+'/model',{method:'PUT',body:JSON.stringify(change)}));
+  } catch (error) {
+    state.savingModel=false;
+    await refreshModels();
+    setStatus('modelHint',error.message,true);
+  } finally {
+    state.savingModel=false;
+    updateControls();
+  }
+}
+$('agentModel').addEventListener('change',event=>void saveModelChoice({profile_id:event.currentTarget.value || null}));
+$('agentEffort').addEventListener('change',event=>void saveModelChoice({
+  reasoning_effort:event.currentTarget.value || null, effective_profile_id:state.effectiveModel
+}));
+window.addEventListener('focus',refreshModels);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshModels();});
+refreshModels();
+window.addEventListener('focus', refreshTextInterface);
+refreshTextInterface();
+let pollingRun=false;
+setInterval(async () => {
+  const pid=selected();
+  if (!pid || document.hidden || state.pending || pollingRun) return;
+  pollingRun=true;
+  try {
+    if (active(state.run)) await load();
+    else if (chatId==='main' && state.ready) {
+      const data=await api(session(pid)+'/repair-revision');
+      if (selected()===pid && data.revision>state.repairRevision) await load();
+    }
+  } catch {} finally { pollingRun=false; }
+}, 4000);
+selectProject();
+</script>
+</body>
+</html>

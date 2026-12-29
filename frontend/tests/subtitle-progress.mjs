@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {summarize} from '../src/subtitleProgress.ts';
+const job=(n,status,patch={})=>({episode_id:'EP'+String(n).padStart(3,'0'),status,message:status,...patch});
+const view=(status,patch={})=>{const a=job(1,status,patch);return summarize([{item:a,job:a}],false)};
+const meters=(x)=>[x.detect.value,x.erase.value];
+assert.deepEqual(meters(summarize([],false)),[0,0]);
+for(const status of ['PREPARING','QUEUED','SKIPPED'])assert.deepEqual(meters(view(status)),[0,0]);
+assert.deepEqual(meters(view('RUNNING',{stage:'merge',progress:0})),[0,0]);
+assert.deepEqual(meters(view('RUNNING',{stage:'merge',progress:.15})),[50,0]);
+assert.deepEqual(meters(view('RUNNING',{stage:'scan',progress:.297})),[99,0]);
+assert.deepEqual(meters(view('RUNNING',{stage:'render',progress:.3})),[100,0]);
+assert.deepEqual(meters(view('RUNNING',{stage:'render',progress:.645})),[100,50]);
+assert.deepEqual(meters(view('RUNNING',{stage:'render',progress:.99})),[100,99]);
+assert.deepEqual(meters(view('FAILED',{stage:'render',progress:.645})),[100,50]);
+assert.deepEqual(meters(view('FAILED',{stage:'merge',progress:.18})),[60,0]);
+assert.deepEqual(meters(view('NO_SUBTITLES',{progress:1})),[100,0]);
+assert.deepEqual(meters(view('SUCCEEDED',{device:'copy'})),[100,100]);
+assert.equal(view('NO_SUBTITLES').erase.label,'无需处理');
+const rows=Array.from({length:59},(_,i)=>({item:job(i+1,i<13?'SUCCEEDED':'NO_SUBTITLES')}));
+const all=summarize(rows,true);
+assert.equal(all.detect.label,'59 / 59 集');assert.equal(all.erase.label,'13 / 13 集已保存');
+assert.equal(summarize(rows.slice(13),true).erase.label,'无需处理');
+rows[53].item=job(54,'RUNNING',{progress:.15});rows[5].item=job(6,'QUEUED');
+assert.equal(summarize(rows,true).title,'第 54 集');
+assert.deepEqual(meters(summarize(rows,true)),[50,0]);
+console.log('PASS subtitle meters for detection, rendering, save, skip, failure and batch totals')

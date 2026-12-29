@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  background: #f4f7f6;
+  color: #172823;
+  --accent: #17684f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(820px, calc(100% - 36px)); margin: 42px auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 23px; }
+h1 { margin: 0; font-size: 28px; font-weight: 680; }
+p { margin: 0; line-height: 1.65; }
+header p, #episode-state { margin-top: 7px; color: #4d635b; font-size: 14px; }
+a { color: var(--accent); white-space: nowrap; }
+section { background: #fff; border: 1px solid #dce6e1; padding: 20px; border-radius: 10px; margin: 12px 0; }
+.scope { display: grid; grid-template-columns: minmax(0, 2fr) minmax(105px, 1fr); gap: 12px; }
+label { display: grid; gap: 6px; font-size: 14px; color: #40544c; }
+select, textarea, button { font: inherit; }
+select, textarea { width: 100%; border: 1px solid #b8cbc1; padding: 8px; border-radius: 6px; color: #182823; background: #fff; }
+textarea { resize: vertical; margin-bottom: 12px; font-family: Consolas, monospace; }
+.buttons, .segment-picker { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.buttons { margin: 10px 0; }
+button { padding: 8px 13px; border: 1px solid #a8c6b8; border-radius: 6px; background: #edf6f1; color: #164732; cursor: pointer; }
+#start, #repair { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #75b69a; outline-offset: 2px; }
+summary { font-weight: 650; cursor: pointer; }
+.segment-picker { margin: 13px 0; }
+#run-state, #repair-state, #model-state { color: #315e4b; font-size: 14px; }
+#batches { padding-left: 25px; margin-bottom: 0; font-size: 13px; overflow-wrap: anywhere; }
+#error { color: #9b2323; }
+#run-state:empty, #repair-state:empty, #model-state:empty, #batches:empty { display: none; }
+@media (max-width: 480px) {
+  main { margin: 24px auto; }
+  .scope { grid-template-columns: 1fr; }
+  section { padding: 14px; }
+}
+

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 接口设置</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#203832;background:#f3f7f5;line-height:1.5}body{margin:0}main{max-width:760px;margin:auto;padding:32px 18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:25px;margin:0}h2{font-size:16px;margin:0 0 14px}a{color:#225c50}section{background:#fff;border:1px solid #d7e3dc;border-radius:10px;margin:18px 0;padding:18px}.interface{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6edeb}.interface:last-child{border-bottom:0}.description{flex:1 1 210px;min-width:0;overflow-wrap:anywhere}small{display:block;color:#546c65}p{margin:9px 0;color:#405c54}form{display:grid;gap:11px}label{display:grid;gap:4px;font-size:14px}input{min-width:0;padding:8px 9px;border:1px solid #a9beb5;border-radius:5px;font:inherit}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #246c5b;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:8px}button{background:#fff;border:1px solid #9cb5a9;border-radius:5px;color:inherit;font:inherit;padding:6px 11px;cursor:pointer}button[type=submit]{background:#285c50;color:#fff;border-color:#285c50}button:disabled{opacity:.48;cursor:default}#status{color:#8c3726;min-height:1.4em}
+</style>
+</head>
+<body><main>
+<header><h1>Agent 接口设置</h1><a id="back" href="/">返回 Agent</a></header>
+<section aria-labelledby="saved"><h2 id="saved">已保存的接口</h2><div id="interfaces"></div></section>
+<section aria-labelledby="editorTitle"><h2 id="editorTitle">新增接口</h2>
+ <form id="editor">
+  <label>配置名称<input id="name" required autocomplete="off" maxlength="120"></label>
+  <label>服务地址<input id="base" required type="url" placeholder="https://example.com/v1" autocomplete="off"></label>
+  <label>接口密钥<input id="key" type="password" autocomplete="new-password" required></label>
+  <label>模型名称<input id="model" list="models" required autocomplete="off" maxlength="256"></label>
+  <datalist id="models"></datalist>
+  <div class="actions"><button type="button" id="readModels" disabled>读取模型列表</button></div>
+  <small id="modelStatus" role="status">填写服务地址和密钥后自动读取模型。</small>
+  <div class="actions"><button type="submit">保存接口</button><button type="button" id="new">新增接口</button></div>
+ </form>
+ <p id="status" role="status"></p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const endpoint = '/api/agent-settings/text-interfaces';
+let registry = null, editing = null, busy = false;
+let modelTimer, modelRequest;
+async function request(path = '', method = 'GET', body, signal) {
+  const response = await fetch(endpoint + path, {method, signal,
+    ...(body ? {headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {})});
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error?.message || data.detail || '操作失败，请重试。');
+  return data;
+}
+function edit(item, discover = false) {
+  editing = item?.id || null;
+  $('editorTitle').textContent = item ? '编辑接口' : '新增接口';
+  $('name').value = item?.name || '';
+  $('base').value = item?.base_url || '';
+  $('model').value = item?.model || '';
+  $('key').value = '';
+  $('key').required = !item?.api_key_configured;
+  $('key').placeholder = item?.api_key_configured ? '已保存，留空保留' : '';
+  clearModels(discover);
+}
+function modelQuery(){
+  const base=$('base').value.trim(), key=$('key').value;
+  let url;
+  try {url=new URL(base);} catch {return null;}
+  if(!['https:','http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) return null;
+  const item=registry?.items.find(row=>row.id===editing);
+  const normalize=value=>value?.trim().replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
+  if(!key&&(!item?.api_key_configured||normalize(base)!==normalize(item.base_url))) return null;
+  return {base_url:base,...(editing?{profile_id:editing}:{}),...(key?{api_key:key}:{})};
+}
+function updateModelButton(){
+  $('readModels').disabled=!registry||busy||Boolean(modelRequest)||!modelQuery();
+}
+function stopModelRead(){
+  clearTimeout(modelTimer);
+  modelRequest?.abort();
+  modelRequest=undefined;
+}
+function clearModels(discover = true){
+  stopModelRead();
+  $('models').replaceChildren();
+  const ready=Boolean(modelQuery());
+  $('modelStatus').textContent=ready?'可读取接口的模型列表。':'填写服务地址和密钥后自动读取模型。';
+  updateModelButton();
+  if(ready&&discover) modelTimer=setTimeout(()=>void readModels(),800);
+}
+async function readModels(){
+  const profile=modelQuery();
+  if(busy||!profile) return;
+  stopModelRead();
+  const controller=new AbortController();
+  modelRequest=controller;
+  updateModelButton();
+  $('modelStatus').textContent='正在读取模型列表…';
+  try {
+    const result=await request('/models-preview','POST',profile,controller.signal);
+    if(modelRequest!==controller) return;
+    const models=[...new Set(result.items.map(item=>item.id).filter(id=>id?.trim()))].sort((a,b)=>a.localeCompare(b));
+    $('models').replaceChildren(...models.map(model=>new Option(model,model)));
+    if(models.length===1&&!$('model').value.trim()) $('model').value=models[0];
+    $('modelStatus').textContent=models.length?  `已发现 ${models.length} 个模型，可在模型框中选择或搜索。` : '接口返回了空列表，可以手动填写模型。';
+  } catch(error) {
+    if(modelRequest!==controller||error.name==='AbortError') return;
+    $('modelStatus').textContent=error.message+' 可手动填写模型。';
+  } finally {
+    if(modelRequest===controller) modelRequest=undefined;
+    updateModelButton();
+  }
+}
+function button(title, handler, disabled = false) {
+  const b = document.createElement('button');
+  b.textContent = title;
+  b.disabled = disabled || busy;
+  b.onclick = handler;
+  return b;
+}
+function render() {
+  $('interfaces').replaceChildren();
+  for (const item of registry?.items || []) {
+    const row = document.createElement('div'); row.className = 'interface';
+    const info = document.createElement('div'); info.className = 'description';
+    const model = document.createElement('strong'); model.textContent = item.model || item.name;
+    const status = document.createElement('small');
+    const verified = {UNTESTED:'未验证',PASSED:'已验证',FAILED:'验证失败',UNKNOWN:'结果待确认'};
+    status.textContent = `${item.name} · ${verified[item.status] || '未验证'}${item.id === registry.active_id ? ' · 默认' : ''}`;
+    info.append(model, status);
+    row.append(info, button('编辑', () => edit(item,true)), button('验证接口', () => verify(item), !item.api_key_configured),
+      button('设为默认', () => activate(item), item.status !== 'PASSED' || item.id === registry.active_id));
+    $('interfaces').append(row);
+  }
+  if (!registry?.items?.length) $('interfaces').textContent = registry ? '还没有 Agent 接口。' : '正在读取接口…';
+  $('editor').querySelectorAll('input, button').forEach(node => node.disabled = busy || !registry);
+  updateModelButton();
+}
+async function perform(action) {
+  if (busy) return;
+  busy = true; $('status').textContent = ''; render();
+  try { $('status').textContent = await action(); }
+  catch (e) {
+    $('status').textContent = e.message;
+    try { registry = await request(); } catch {}
+  } finally { busy = false; render(); }
+}
+$('editor').onsubmit = event => {
+  event.preventDefault();
+  const existing = editing;
+  const profile = {name:$('name').value, base_url:$('base').value, model:$('model').value};
+  if ($('key').value) profile.api_key = $('key').value;
+  void perform(async () => {
+    stopModelRead();
+    const previous=new Set(registry.items.map(item=>item.id));
+    registry = await request(existing ? '/'+encodeURIComponent(existing) : '', existing ? 'PATCH' : 'POST',
+      {expected_revision:registry.revision, profile});
+    edit(registry.items.find(item => existing ? item.id===existing : !previous.has(item.id)));
+    return '已保存。验证通过后可以在 Agent 里选择这个模型。';
+  });
+};
+$('new').onclick = () => edit();
+$('base').addEventListener('input',()=>clearModels());
+$('key').addEventListener('input',()=>clearModels());
+$('readModels').onclick=()=>void readModels();
+function verify(item) {
+  if (!confirm('验证会发送一条简短的测试请求，可能产生少量费用。继续验证？')) return;
+  void perform(async () => {
+    const data = await request('/'+encodeURIComponent(item.id)+'/test', 'POST', {
+      expected_revision:registry.revision, request_id:crypto.randomUUID(),
+      test_mode:'schema_stream', confirm_paid:true});
+    registry = data.interfaces;
+    return data.result.status === 'PASSED' ? '验证通过。' : data.result.error || '验证未通过，请检查地址和模型。';
+  });
+}
+function activate(item) {
+  void perform(async () => {
+    registry = await request('/'+encodeURIComponent(item.id)+'/activate', 'POST', {expected_revision:registry.revision});
+    return '默认模型已更新。';
+  });
+}
+void perform(async () => { registry = await request(); return ''; });
+</script>
+</body></html>

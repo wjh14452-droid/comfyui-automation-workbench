@@ -1,0 +1,3 @@
+# Only added to the private ComfyUI process launched by this workbench.
+r52_h3:
+  custom_nodes: comfy_nodes

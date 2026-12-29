@@ -1,0 +1,22 @@
+{
+  "offline_fixture": true,
+  "warning": "OFFLINE FIXTURE - NOT FOR PRODUCTION",
+  "duration": 10,
+  "width": 1280,
+  "height": 720,
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "fps": 24,
+  "files": [
+    {
+      "file": "offline-10s-1280x720.mp4",
+      "bytes": 87832,
+      "sha256": "3d38a777e4ea8ad926ddc028b681a6753f8d015d62f0826e6796c682a300f439"
+    },
+    {
+      "file": "offline-poster.png",
+      "bytes": 26034,
+      "sha256": "3a2763b4943f7ee6e90d7a51fd00e505e2a21eda404ccb988ed98b27a70dc70c"
+    }
+  ]
+}

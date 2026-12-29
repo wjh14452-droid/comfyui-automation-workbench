@@ -1,0 +1,227 @@
+{
+  "asset_cast_visual_scope.py": {
+    "baseline_sha256": "0f123dae3c1b28ccc0351039be19c36cc719c0f8cd1b21ef4c103280a83be0a1",
+    "current_sha256": "ab3f00bb7d51111eb2234f53c4c518b561cee5f8013538501cffbb6c59d2da66",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "asset_quantity_policy.py": {
+    "baseline_sha256": "3ec62a7d6e70d6b9c73c14b9f986dbc8c933834fb6b06b8269127d3620f1efc6",
+    "current_sha256": "6c2e0c26df12e5dced402c6d0dbc2bcdb72e9d3b67856e387329dcfaa93096c7",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "asset_rule_stage_scope.py": {
+    "baseline_sha256": "11fb1fe58dbc73c52ce5bdbbea59fe298d6fd992331c51fca69e6d19cc551c33",
+    "current_sha256": "07d721f875bbf81daf686441d492d52e5aa75dc0053f5573ab2edd10a8421e09",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "asset_source_speaker_policy.py": {
+    "baseline_sha256": "7c8b395165b12c9fd998f9647a22a2f61ff79e79d8e9f1f474c34b3fea4dbe1d",
+    "current_sha256": "a55ca960eddf7b6dd41fc1b3770d58d4ac490db1d6b80fa403cb7e59fa45e7e7",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "asset_support_cast_policy.py": {
+    "baseline_sha256": "6dbdcf5007766deb833d0eb7a7d6840567f06f895d45e43a3d397e27916d35af",
+    "current_sha256": "58c4fd211d61676f4904748fddaae723b8b6df2e4322d7c3ab89763f81e81fac",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "formal_scene_relationships.py": {
+    "baseline_sha256": "bd793dabbc251ba9018953c98de64bc2e5b602de82f31a2ca68789e18e21ba43",
+    "current_sha256": "fb2f28d9765baddb25f8dfc2c59dcf74c81651e18e7db12f13d174fdb4a256a8",
+    "reason": "R52 已确认的文本规则和格式兼容修复。R52 文本流程优化和旧运行时依赖精简 v309 全剧校验后复用场次，单集底稿变更仍复核来源与段落覆盖。"
+  },
+  "format_usable_policy.py": {
+    "baseline_sha256": "676898674323a17ea21cdb299def1d770ad0ed9cfec55d1bfe5b9fdcd389d811",
+    "current_sha256": "5bf0ad773d6b2ee454e85279788e3d829dfa7275a1632287f6ffea5b20648694",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "group_vehicle_asset_policy.py": {
+    "baseline_sha256": "a81d2a73021987b7688b9cc3b8e3ab401744af5a554794e74fad8fa04a0dac55",
+    "current_sha256": "41bb10e6236c0142699807faf583373b2dd875ec6d74c821e8612f46017cbf38",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "h3_speech_render_policy.py": {
+    "baseline_sha256": "3cae7aee1fd7d6ab9007e5f3de30d091f744eab98550420a920f1b1f75ae42d7",
+    "current_sha256": "f519cb783ef5a65a39ced9509d1adcb2e51b6039744e9f97c97ea4fe0f50cb4e",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "integrated_storyboard_prompt.py": {
+    "baseline_sha256": "5fd0b10e428e1069935fcf165f936504539ac424be74163a0a8b7e463bb7778d",
+    "current_sha256": "eafe50b919859fa5db8f8c43f1b0d2d70b08bed37b61136a737e2393cc0427d9",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "production_draft_format.py": {
+    "baseline_sha256": "42023c4b28fa3616eb7b96f350b1d6f370129a76f1da0087ff7747eb4d50532d",
+    "current_sha256": "822ec471b2ec4f8063b5d2113e5f6bad0de7ee575224a9ba3b94839d19087f75",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "production_source_projection.py": {
+    "baseline_sha256": "b09ea1053a174aeeb8fc55eee3aebe61b0a0be6932d7cd3faf5506d81e2a7408",
+    "current_sha256": "b593725e7cd1df360bdc7f4c5987129905eb5b5b395a569af2cb7b5ab7d32c08",
+    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序"
+  },
+  "provider_output_normalization.py": {
+    "baseline_sha256": "d7e91fd062a4b8e585d4e0fc718756851d1f4cfd387ce8a018262dccd31f6291",
+    "current_sha256": "e8fab422239c15779aae888636dfb21d617e94f1a91391d3d20fe9cf8e0f410a",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "scene_titles.py": {
+    "baseline_sha256": "7fdcf80a2454f57a7cecf01311ed5cf393b90b30cd5206375a5534b4c073d5d4",
+    "current_sha256": "23a8ee2103b7ac31ae68991503a4dbce85b71aa96a272ab27ab573dccfe272d9",
+    "reason": "沿用 v302 本机变更"
+  },
+  "script_adapter.py": {
+    "baseline_sha256": "81775218c701b0a3aa297c56b208181689a95988c4ae7ee366da53cc3a8b048a",
+    "current_sha256": "35eb753ad2dfca0e9abed51c3708c8746bae91ef1e2b2b014600f85f881aa7f3",
+    "reason": "沿用 v302 本机变更"
+  },
+  "source_voice_syntax_v4.py": {
+    "baseline_sha256": "94391fdc8499ec932b1baa6c4c81de968420c282af17f108f762cae067690c2f",
+    "current_sha256": "9bb8596bc643ecd80d63345d158310cb853f3cc593a43088646c10166787d341",
+    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序"
+  },
+  "storyboard_audio_policy.py": {
+    "baseline_sha256": "861d844e9cecfc1a7990ee6e02affcff2f8e58ff5f856a694118fa9471102c59",
+    "current_sha256": "3fbf725941ccd870515b1e1210bd736227be594734bc78e83b7be2f73fdb8378",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_candidate_contract.py": {
+    "baseline_sha256": "0aed9feafe3ac47fba0b19bf391efce64b3863c8d134d8057eb86f200980b4f6",
+    "current_sha256": "87dc867e0aed4a6c3197be0721d32dc710f0cd5264844763906b77a81cb62896",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_cast_image_planning.py": {
+    "baseline_sha256": "d057f6e6e6e081df9b49c3ead96a711dfece58a20ba3d5ea9960683a774ea000",
+    "current_sha256": "463e4765428d49ba4910e7cb0a46aca1bf04183c05d94572df5387446e4c67cf",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_cursor.py": {
+    "baseline_sha256": "f077e89fb958b666e4084b36346fcad10204e4ae05b133fabcfb6d6c39c968ff",
+    "current_sha256": "a7663ab3d2d75a2065d7ba8358044c54f122c9cdd3df94396a85309d1b9faa34",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_episode_plan.py": {
+    "baseline_sha256": "da0ba06742bf5a4afa115a1446f42b456463fa62c1a2653dc3ceae8a4ee533a1",
+    "current_sha256": "0ac87ce317841e66fade2fd597c7a23bbd968c6840672d6da42b1ce7f3a8a91d",
+    "reason": "R52 文本流程优化和旧运行时依赖精简 v309 复用脱敏资产目录，原稿、动作与镜头输入按集构建。 v310 整集按原文一次解析发声和实景文字，局部接续按原范围复核。"
+  },
+  "storyboard_group_visual_refs.py": {
+    "baseline_sha256": "a2f29c80b6dc61350deeb883b32cbb808d0357f74a108ffb1fe6352d62e1a1e7",
+    "current_sha256": "15a347248deb59eab82809c00d5ae3f9b768023b8872bc0571dcd9756e769351",
+    "reason": "固定群像通用称谓仅在实际引用时核对，避免阻塞无关集数并保留成员声音区分"
+  },
+  "storyboard_planned_reference.py": {
+    "baseline_sha256": "4a7e8ee2c8690106213c1dfaf66e4e575ba524483b3745a242540f04bd7d9285",
+    "current_sha256": "e288ca8fd58cf5e279885432fba14d79d48a965e8f2dca08b7ab65d80c7155cd",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_prompt_container.py": {
+    "baseline_sha256": "d436b9fee553c204fc523088d70333e670ba9df01b800ff1406bc22aa4583579",
+    "current_sha256": "2654c5748378e97ce0f4bb61940a99c4dec4127d3c240b90649fc3c6de9d2663",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_r47_h3_prompt.py": {
+    "baseline_sha256": "15843b3c942847a2abc3707bb1ef7f8ffea8a6fd86a92c4ac91f5795c9698888",
+    "current_sha256": "47816128c580aabc3ef0a729c82a753c1fcffbebd9d1a05cf748ac66beb90483",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_reference_overflow.py": {
+    "baseline_sha256": "a0e65a35485465e095b8c9ca1d12099ae29e384a5e060964949a45335577f6f7",
+    "current_sha256": "64c05ffb3a9cce687478c34215e22b9a08d12ea0398fef549d1f61ea343e96a0",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_reference_scope_policy.py": {
+    "baseline_sha256": "ce70369009c918e0a44ed65b9342ab317d3199b19bb2f7bd0150d1871aa38de3",
+    "current_sha256": "064bbfdf894861c656ea2a34605d957edc3320de4446fa886c0ddef9444ce3f8",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_response_schema.py": {
+    "baseline_sha256": "1c0dcde627bc3de6c85ee1c567a869e67593eb8a19fc8d9b6f67e7e7e48c680e",
+    "current_sha256": "ce59486d70715236264e50c1599ff1f6bf5af70d6d51b10090d3a3265150978d",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_scene_continuity_v2.py": {
+    "baseline_sha256": "b465579c4b9edcf62aedf9254e41fea788cb3884d16e605b8a65341f8c9846b2",
+    "current_sha256": "a4327786754b3f917ac912640f891941c8531662a63f74bf9bbf242f320dd284",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_schema_guide.py": {
+    "baseline_sha256": "ca70d9a779c4dda3267c0a40b6231e9a16e5a28b7710e9584444b2bd1df11abd",
+    "current_sha256": "b9fff92f8fb85937caaf7f73526f430f87d00f885bdfca5b373496e34f495d0b",
+    "reason": "沿用 v302 本机变更"
+  },
+  "storyboard_single_output.py": {
+    "baseline_sha256": "86ffb230b08d99cfe0263b16e51ce9f1053b7d4101066810f8a32085174e1fe0",
+    "current_sha256": "e34047d3984515fb0f4bc86ebc800477e4a536b2b9eea8234a380476cc44f4b5",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_source_action_ledger.py": {
+    "baseline_sha256": "b2cfa29924075e1e596b76015bad0a6ef9c5ffa35524142c8b1578913f9be64a",
+    "current_sha256": "4776d64cc7462f1d9ed151bc4a03c4d6f709079ad5c1be95d5f14af216036ee6",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_source_continuity.py": {
+    "baseline_sha256": "141f84169bcdf202721c2bf2abd4db662bbef4b9751a9978b005255dd7398b5b",
+    "current_sha256": "e67f068ba4f7d0a722072c465ca29afb2d9de9acbdcc2f2f0bb12084c059e0e5",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_source_directions.py": {
+    "baseline_sha256": "28cf49768cd36371298982435f9ce9456cd43501ad9a4bb784d8a6bf13471648",
+    "current_sha256": "0d96cbd353d85dea2ab55635d636d2220383c37f59417f6d5b04a093aed01f4c",
+    "reason": "沿用 v302 本机变更"
+  },
+  "storyboard_source_speech.py": {
+    "baseline_sha256": "fd062801209afabe0caaae5a2ae3a5a01350492272519a6fb99f1afe17254275",
+    "current_sha256": "a4a3f8f986c7945855a84913fcadf966299a631787c6ef2f1043c893169dcacb",
+    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序。R52 文本流程优化和旧运行时依赖精简 v310 整集解析时按原段落顺序记录发声、画内文字、静音和歧义，复用原有判定。"
+  },
+  "storyboard_v42_references.py": {
+    "baseline_sha256": "c89c4cab5bb8f8a1fe969f51d2db26719bb800be4b13f0e082e1f8e6e3a92647",
+    "current_sha256": "5f361fb506ab3c236dbb66d3f1048af331d585b0afdcc6e5d3d7b3babb6a5b7b",
+    "reason": "沿用 v302 本机变更 v310 提示词展开与渲染共用选图投影，只有正式映射计算输入、快照和输出校验值。"
+  },
+  "storyboard_v46_binding_directory.py": {
+    "baseline_sha256": "4b604b340aa6679c78f3505109868cd5c567d7e448d79155cf6559e409d6db43",
+    "current_sha256": "e17f143a3b862c4a8ee20f757de7aa166ab7c373a46afe845e27b0042acb2e18",
+    "reason": "R52 文本流程优化和旧运行时依赖精简 v309 共用人物造型归属，适用集数和当前集状态逐集计算。"
+  },
+  "storyboard_v47_contract.py": {
+    "baseline_sha256": "6662abdc5a3e81cd75c27fc0214937c00efa962c41b2d3a5bc227dc24802261a",
+    "current_sha256": "97f58ee86646ddf84d9c80879e7dd80139e0250dd911af85e4a170ad2013a07e",
+    "reason": "沿用 v302 本机变更"
+  },
+  "storyboard_v47_turns.py": {
+    "baseline_sha256": "4024a9dff847f4e5dcd0042736376c9e96d8db81a447dd260bb88d3fc4733468",
+    "current_sha256": "232260a57c4c12fbe0e83164d11c0dac1dec0fe90f5e719ba1f78407fcaafd26",
+    "reason": "沿用 v302 本机变更"
+  },
+  "storyboard_v4_render.py": {
+    "baseline_sha256": "ef3835270b7e5a4ec999f2527f6f85a7fd7bc202680ef38c1ce95184bf23fa6c",
+    "current_sha256": "4356d41c0daa71029b61c0a9aad686cfbd6483094ff591086831157634e560cf",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "storyboard_v4_wire.py": {
+    "baseline_sha256": "9017252b0d59d6ac8637391a31a5833bf9fd3ab66973c225f5e25efaa48e6d7d",
+    "current_sha256": "77299b0ef5af41ec4be6fe945f71435f336efcaef2b3edf7d2809e52208f0636",
+    "reason": "同场唯一限定全名可关联简称；重复或无场景证据保留未绑定。R52 文本流程优化和旧运行时依赖精简 v309 共用已核对全文的规则、人物别名与群组归属，逐集绑定台词。 v310 按当前协议直接生成有效造型候选，复用单集原文与场次索引。"
+  },
+  "storyboard_visible_identity_contract.py": {
+    "baseline_sha256": "1612f14e446b5ce4a0e980829c9b16d1f07c9a56ce0c046ae3d2391982343e13",
+    "current_sha256": "622032301398471e7979e2948a780858da18c5679e9a7a54b8ba5edc3f3bec4b",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "text_pipeline_efficiency.py": {
+    "baseline_sha256": "b5c625590e734212f7174e7f0b3fd2f122f41b4ee06fc74ac89458e4e844a007",
+    "current_sha256": "76766348178eb636d5ccfde4c91a81fc1ac40cab2054fd7d06b7e565b5a6eb00",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "v2_shot_prompt.py": {
+    "baseline_sha256": "b6b3fa3b9a311408ec59aedd07aa17aa65f732fa85720dd4029b19dfbd2088e1",
+    "current_sha256": "426c07eb2c34e4812e3446a67e42469ffcf5682598301b81ba24dc0128296a82",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  },
+  "wardrobe_context.py": {
+    "baseline_sha256": "fefbc58ad4bcc926d8902fe277beb1c71b49cad3afdc61c357070434f23b170c",
+    "current_sha256": "68fd3e39e6ebddc09490f8376d5b8ef90fae443d2e4e32456baa5d1634cc76bf",
+    "reason": "R52 文本流程优化和旧运行时依赖精简"
+  }
+}

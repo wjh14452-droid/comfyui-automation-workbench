@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>comfyui自动化工作台 · 文本续跑</title>
+  <link rel="stylesheet" href="/text-flow.css">
+  <script type="module" src="/text-flow.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>文本续跑</h1><p id="mode" role="status">正在读取工作台</p></div>
+      <a href="/">原工作台</a>
+    </header>
+    <section aria-label="选择文本任务">
+      <div class="scope">
+        <label>项目<select id="project"></select></label>
+        <label>集数<select id="episode"></select></label>
+      </div>
+      <div class="buttons">
+        <button id="start-whole" type="button" disabled>运行整剧文本</button>
+      </div>
+      <p id="whole-state" role="status" aria-live="polite"></p>
+      <p id="episode-state" role="status"></p>
+      <div class="buttons">
+        <button id="start" type="button" disabled>补齐本集提示词</button>
+        <button id="continue" type="button" disabled>继续原任务</button>
+        <button id="pause" type="button" disabled>暂停等待</button>
+      </div>
+      <p id="run-state" role="status" aria-live="polite"></p>
+      <ol id="batches" aria-label="已保存批次"></ol>
+    </section>
+    <section aria-label="单段返工">
+      <details>
+        <summary>核对并返工单段</summary>
+        <div class="segment-picker">
+          <label>目标段<select id="segment"></select></label>
+          <button id="read-one" type="button" disabled>读取当前段</button>
+        </div>
+        <label>待核对的分镜 JSON<textarea id="segment-json" rows="10" spellcheck="false"></textarea></label>
+        <button id="repair" type="button" disabled>校验并重做本段提示词</button>
+        <p id="repair-state" role="status"></p>
+      </details>
+    </section>
+    <section aria-label="模型连接">
+      <div class="buttons"><button id="check-model" type="button" disabled>检查模型结构化回包</button></div>
+      <p id="model-state" role="status"></p>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>
+

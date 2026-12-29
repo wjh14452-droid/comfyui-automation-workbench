@@ -1,0 +1,8 @@
+# Install a matching pair of torch and torchvision for CPU or CUDA separately.
+av==18.0.0
+opencv-python==5.0.0.93
+numpy==2.5.1
+Pillow==12.3.0
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.29.0
+psutil==7.2.2

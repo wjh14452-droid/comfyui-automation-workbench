@@ -1,0 +1,3 @@
+-r requirements.txt
+velopack==1.2.161
+PyInstaller==6.19.0
