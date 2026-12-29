@@ -21,6 +21,17 @@ class StandaloneTextCore(unittest.TestCase):
                 self.assertEqual(Path(module.__file__).resolve(), path)
                 self.assertEqual(manifest['deployed_sha256'][name], hashlib.sha256(path.read_bytes()).hexdigest())
 
+    def test_override_list_is_consistent_with_deployed_core(self):
+        root = native.CORE.parent
+        manifest = json.loads((root / 'core-manifest.json').read_bytes())
+        overrides = json.loads((root / 'current-core-overrides.json').read_bytes())
+        self.assertEqual(set(overrides), set(manifest['isolated_overrides']))
+        for name, entry in overrides.items():
+            with self.subTest(module=name):
+                self.assertEqual(entry['baseline_sha256'], manifest['modules'][name])
+                self.assertEqual(entry['current_sha256'], manifest['deployed_sha256'][name])
+                self.assertEqual(entry['reason'], manifest['isolated_overrides'][name])
+
     def test_image_contract_matches_frozen_v302_rules(self):
         encoded = json.dumps(asset_prompt_rules.rules(),ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
         self.assertEqual(hashlib.sha256(encoded).hexdigest(),

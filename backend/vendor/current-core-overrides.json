@@ -16,8 +16,8 @@
   },
   "asset_source_speaker_policy.py": {
     "baseline_sha256": "7c8b395165b12c9fd998f9647a22a2f61ff79e79d8e9f1f474c34b3fea4dbe1d",
-    "current_sha256": "a55ca960eddf7b6dd41fc1b3770d58d4ac490db1d6b80fa403cb7e59fa45e7e7",
-    "reason": "R52 文本流程优化和旧运行时依赖精简"
+    "current_sha256": "82cb42e2a2cf9c970a5cb339b6495eaf1cd1115ad278a3753a6bffd3be2b44dc",
+    "reason": "R52 文本流程优化和旧运行时依赖精简 v372 按同一原文边界区分屏显、朗读与对白"
   },
   "asset_support_cast_policy.py": {
     "baseline_sha256": "6dbdcf5007766deb833d0eb7a7d6840567f06f895d45e43a3d397e27916d35af",
@@ -51,13 +51,13 @@
   },
   "production_draft_format.py": {
     "baseline_sha256": "42023c4b28fa3616eb7b96f350b1d6f370129a76f1da0087ff7747eb4d50532d",
-    "current_sha256": "822ec471b2ec4f8063b5d2113e5f6bad0de7ee575224a9ba3b94839d19087f75",
-    "reason": "R52 文本流程优化和旧运行时依赖精简"
+    "current_sha256": "c8238b524bcb7bb490d5793e953d8291d7fbd3e2456b79fa83a51f19cec1c6e7",
+    "reason": "R52 文本流程优化和旧运行时依赖精简 v323 制作稿下载与导入使用同一套资料、场次及对白格式。"
   },
   "production_source_projection.py": {
     "baseline_sha256": "b09ea1053a174aeeb8fc55eee3aebe61b0a0be6932d7cd3faf5506d81e2a7408",
-    "current_sha256": "b593725e7cd1df360bdc7f4c5987129905eb5b5b395a569af2cb7b5ab7d32c08",
-    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序"
+    "current_sha256": "3d95b202fdeace63b42d2cd57145f4da099df7f93fc266c167f10174a4952229",
+    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序 v323 按新导入策略区分形态、显示原字与设备播报，旧稿保留原编号。"
   },
   "provider_output_normalization.py": {
     "baseline_sha256": "d7e91fd062a4b8e585d4e0fc718756851d1f4cfd387ce8a018262dccd31f6291",
@@ -73,6 +73,21 @@
     "baseline_sha256": "81775218c701b0a3aa297c56b208181689a95988c4ae7ee366da53cc3a8b048a",
     "current_sha256": "35eb753ad2dfca0e9abed51c3708c8746bae91ef1e2b2b014600f85f881aa7f3",
     "reason": "沿用 v302 本机变更"
+  },
+  "source_chibi_form.py": {
+    "baseline_sha256": "e4af36e49526e3722a238f3810dfe2595d05c97619916fd018d0c585eb78e468",
+    "current_sha256": "e4af36e49526e3722a238f3810dfe2595d05c97619916fd018d0c585eb78e468",
+    "reason": "v323 本版新增，独立识别原文明示的 Q 版形态和发言者。"
+  },
+  "source_display_roles.py": {
+    "baseline_sha256": "bd9a98377dd0fe6212abdc3e947c678cb21cb92ae88849f9e3af31836964ae47",
+    "current_sha256": "bd9a98377dd0fe6212abdc3e947c678cb21cb92ae88849f9e3af31836964ae47",
+    "reason": "v323 本版新增，区分系统显示标签与设备发声标签。"
+  },
+  "source_numbered_speaker_compat.py": {
+    "baseline_sha256": "093d0195fdc9212c7c9d2043b01e282b9902417a4ead593ff6a620b32cd29dbd",
+    "current_sha256": "ffc9c47201f694501b2a026244bb9493b189d183b740df49671dcf0c982f39ba",
+    "reason": "v313 识别中文角色的字母后缀，按原文证据兼容历史对白编号。"
   },
   "source_voice_syntax_v4.py": {
     "baseline_sha256": "94391fdc8499ec932b1baa6c4c81de968420c282af17f108f762cae067690c2f",
@@ -146,8 +161,8 @@
   },
   "storyboard_schema_guide.py": {
     "baseline_sha256": "ca70d9a779c4dda3267c0a40b6231e9a16e5a28b7710e9584444b2bd1df11abd",
-    "current_sha256": "b9fff92f8fb85937caaf7f73526f430f87d00f885bdfca5b373496e34f495d0b",
-    "reason": "沿用 v302 本机变更"
+    "current_sha256": "1b7b454678a21f0b05fac69c13c96ab14b62432cd7ec48757cf1c23466e02360",
+    "reason": "沿用 v302 本机变更 v314 保留原协议和样例校验，在实际输出字段确定后统一生成分镜字段表。"
   },
   "storyboard_single_output.py": {
     "baseline_sha256": "86ffb230b08d99cfe0263b16e51ce9f1053b7d4101066810f8a32085174e1fe0",
@@ -171,8 +186,8 @@
   },
   "storyboard_source_speech.py": {
     "baseline_sha256": "fd062801209afabe0caaae5a2ae3a5a01350492272519a6fb99f1afe17254275",
-    "current_sha256": "a4a3f8f986c7945855a84913fcadf966299a631787c6ef2f1043c893169dcacb",
-    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序。R52 文本流程优化和旧运行时依赖精简 v310 整集解析时按原段落顺序记录发声、画内文字、静音和歧义，复用原有判定。"
+    "current_sha256": "4bd6b62c7c1f24296e67e97b358102717a48c81de2d0e98f68e7d0ad6009e9b3",
+    "reason": "英文对白与同一行明确动作括注的原文范围投影，保留声源与对白顺序。R52 文本流程优化和旧运行时依赖精简 v310 整集解析时按原段落顺序记录发声、画内文字、静音和歧义，复用原有判定。 v323 沿用独立形态和设备声源，不将系统面板文字当成对白。 v372 按同一原文边界区分屏显、朗读与对白"
   },
   "storyboard_v42_references.py": {
     "baseline_sha256": "c89c4cab5bb8f8a1fe969f51d2db26719bb800be4b13f0e082e1f8e6e3a92647",
@@ -191,8 +206,8 @@
   },
   "storyboard_v47_turns.py": {
     "baseline_sha256": "4024a9dff847f4e5dcd0042736376c9e96d8db81a447dd260bb88d3fc4733468",
-    "current_sha256": "232260a57c4c12fbe0e83164d11c0dac1dec0fe90f5e719ba1f78407fcaafd26",
-    "reason": "沿用 v302 本机变更"
+    "current_sha256": "2c182b8decc3bd07547161cb2e37467016790aa18eedca9e6d2a01d4827a210a",
+    "reason": "沿用 v302 本机变更 v313 识别中文角色的字母后缀，按原文证据兼容历史对白编号。"
   },
   "storyboard_v4_render.py": {
     "baseline_sha256": "ef3835270b7e5a4ec999f2527f6f85a7fd7bc202680ef38c1ce95184bf23fa6c",
@@ -201,8 +216,8 @@
   },
   "storyboard_v4_wire.py": {
     "baseline_sha256": "9017252b0d59d6ac8637391a31a5833bf9fd3ab66973c225f5e25efaa48e6d7d",
-    "current_sha256": "77299b0ef5af41ec4be6fe945f71435f336efcaef2b3edf7d2809e52208f0636",
-    "reason": "同场唯一限定全名可关联简称；重复或无场景证据保留未绑定。R52 文本流程优化和旧运行时依赖精简 v309 共用已核对全文的规则、人物别名与群组归属，逐集绑定台词。 v310 按当前协议直接生成有效造型候选，复用单集原文与场次索引。"
+    "current_sha256": "d280bacdde04dcd2e8038679d2ba524eee5ca348456db33b494e6a8577e7a974",
+    "reason": "同场精确姓名优先，区分照片与现实说话人，保留历史对白编号及同名职业边界。 v309 共用已核对全文的规则、人物别名与群组归属，逐集绑定台词。 v310 按当前协议直接生成有效造型候选，复用单集原文与场次索引。 v313 识别中文角色的字母后缀，按原文证据兼容历史对白编号。 v314 保留原协议和样例校验，在实际输出字段确定后统一生成分镜字段表。 v372 按原文段落统一声源与形态归属"
   },
   "storyboard_visible_identity_contract.py": {
     "baseline_sha256": "1612f14e446b5ce4a0e980829c9b16d1f07c9a56ce0c046ae3d2391982343e13",

@@ -27,7 +27,7 @@
 git clone https://github.com/wjh14452-droid/comfyui-automation-workbench.git
 Set-Location .\comfyui-automation-workbench
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --timeout 90 -r requirements.txt
 .\.venv\Scripts\python.exe tools\smoke_source.py
 .\启动工作台.cmd
 ```
