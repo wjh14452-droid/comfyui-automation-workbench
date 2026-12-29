@@ -99,3 +99,12 @@ models/
 Thumbs.db
 .vscode/
 .idea/
+# Only these pinned, public files may be tracked. Keep all private weights ignored.
+!/addons/subtitles/models/
+/addons/subtitles/models/*
+!/addons/subtitles/models/sttn.pth
+!/addons/subtitles/models/inpainting_lama_2025jan.onnx
+!/addons/subtitles/models/LaMa-LICENSE.txt
+!/weights/vae_approx/taeh3.safetensors
+*.partial
+*.partial.*

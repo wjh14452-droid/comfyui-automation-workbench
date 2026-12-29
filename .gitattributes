@@ -6,3 +6,6 @@
 backend/vendor/core/*.py -text
 web/flow/assets/** linguist-generated=true
 addons/subtitles/third_party/** linguist-vendored=true
+*.pth binary
+*.onnx binary
+*.safetensors binary

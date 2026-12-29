@@ -8,7 +8,7 @@
 
 这是一套在本机运行的短剧制作工具。它把剧集、角色造型、参考图、对白、镜头和每次生成的结果放在同一项目里。比如要修改第 3 集的一句台词，可以按集找到片段，核对说话人和参考素材，再重生成该段。
 
-仓库包含 R52.3 工作台的 Python 后端、Vue 前端、预构建网页、任务后台、节点、工作流示例、Agent 和去字幕适配代码。下载源码后可以先试导入和项目管理。生图、视频和去字幕需要单独准备对应的运行环境及模型。
+仓库包含 R52.3 工作台的 Python 后端、Vue 前端、预构建网页、任务后台、节点、工作流示例、Agent 和去字幕适配代码。下载源码后可以先试导入和项目管理。已附带 STTN、LaMa 与 H3 预览权重。使用前请安装对应运行环境，并按下方说明配置生成模型。
 
 | 制作环节 | 工作台能做什么 |
 | --- | --- |
@@ -87,7 +87,7 @@ $subtitlePython = ".\addons\subtitles\runtime\Scripts\python.exe"
 & $subtitlePython -m pip install torch torchvision
 ```
 
-按本机 CPU 或 CUDA 环境选择配套的 PyTorch 和 torchvision。把与 [STTN 适配代码](addons/subtitles/temporal_sttn.py) 中摘要一致的权重放在 `addons/subtitles/models/sttn.pth`，然后重新启动。另有配套安装目录时，可复制 [配置示例](tools/sttn-local.example.json) 为 `tools/sttn-local.json`，把 `directory` 改为本地安装路径。
+按本机 CPU 或 CUDA 环境选择配套的 PyTorch 和 torchvision。[去字幕权重目录](addons/subtitles/models) 已包含 STTN 和 LaMa。环境装好后重新启动工作台即可。另有配套安装目录时，可复制 [配置示例](tools/sttn-local.example.json) 为 `tools/sttn-local.json`，把 `directory` 改为本地安装路径。
 
 **去字幕_STTN_CPU.cmd** 和 **去字幕_STTN_GPU.cmd** 是独立入口。工作台内可以逐集选择任务。默认优先使用匹配的去字幕结果，检测确认无字幕的集使用原片。也可主动选择只导出原片。
 
@@ -137,4 +137,4 @@ node --test frontend/tests/subtitle-progress.mjs
 
 [启动自检](tools/smoke_source.py) 使用临时项目和随机本地端口，检查网页、后台、制作稿导入和空队列。它不访问生成服务。图像质量、语音对齐、视频连贯性和 GPU 性能仍需要在配置好模型后用自己的素材验证。
 
-仓库提供源码和运行示例。Python 环境、FFmpeg、ComfyUI、模型权重、商业剧本、项目数据库、客户素材和签名凭据均由使用者自行准备。第三方组件请遵循各自许可，随附的 STTN 代码保留[原许可](addons/subtitles/third_party/STTN/LICENSE)。
+仓库提供源码和运行示例。随附权重的来源与许可见 [模型声明](weights/NOTICE.md)。Python 环境、FFmpeg、ComfyUI、业务项目和私密凭据由使用者自行准备。第三方组件请遵循各自许可，随附的 STTN 代码保留[原许可](addons/subtitles/third_party/STTN/LICENSE)。
