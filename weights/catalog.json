@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "release": "https://github.com/wjh14452-droid/comfyui-automation-workbench/releases/download/weights-v1/",
+  "files": [
+    {
+      "group": "image",
+      "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "size": 9350798360,
+      "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/6676014092425d9eb192d4f2974b5f04d5d6ca02/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "assets": [
+        {
+          "name": "qwen3vl_8b_int8_convrot.safetensors.part01",
+          "size": 1900000000,
+          "sha256": "ffb8a703584641a10a2c4d26276d66eba51c1c94143aab139f4ff91d97382716"
+        },
+        {
+          "name": "qwen3vl_8b_int8_convrot.safetensors.part02",
+          "size": 1900000000,
+          "sha256": "098c8d457c58d171793594722a8758b32585d40948f0e3439a74eb0fbc315e6c"
+        },
+        {
+          "name": "qwen3vl_8b_int8_convrot.safetensors.part03",
+          "size": 1900000000,
+          "sha256": "efb288e835e3e543dc8d313eaba8fd36772f361614feb4cd637cf76d7d1ea627"
+        },
+        {
+          "name": "qwen3vl_8b_int8_convrot.safetensors.part04",
+          "size": 1900000000,
+          "sha256": "87ba5f009f6a752661bb53833b2b39d38b43eb6da1477af2bd30e562d7658b8c"
+        },
+        {
+          "name": "qwen3vl_8b_int8_convrot.safetensors.part05",
+          "size": 1750798360,
+          "sha256": "4af61cfe62cf1bb08b91dedadaf2edee3512bf64522d39a82c9dbad5f92b572c"
+        }
+      ]
+    },
+    {
+      "group": "image",
+      "path": "diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+      "size": 7256783064,
+      "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+      "license": "Qwen-Research",
+      "source": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/aacf31a6d48e707f352ecba714cee0680da3479b/diffusion_models/qwen_image_2.1_int8_convrot.safetensors"
+    },
+    {
+      "group": "image",
+      "path": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "size": 675509688,
+      "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+      "license": "Qwen-Research",
+      "source": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/aacf31a6d48e707f352ecba714cee0680da3479b/vae/qwen_image_2.1_vae_bf16.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "diffusion_models/MiniMax-H3-FL2VA-int8-convrot.safetensors",
+      "size": 34038892334,
+      "sha256": "7ad4c73e6e378b822ffd1629f27f632d3787d95f5e468e3af958f98c58df96a5",
+      "license": "MiniMax-H3",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/diffusion_models/minimax_h3_fl2va_int8_convrot.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "size": 605254808,
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "license": "MiniMax-H3",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_audio_vae_fp32.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "loras/minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors",
+      "size": 1956171984,
+      "sha256": "fc9b6500f0331fe925b004738baaa31bd34104741c8bf9334816f9ac3005c8c1",
+      "license": "H3-LoRA",
+      "source": "https://huggingface.co/Kijai/MiniMax-H3_comfy/resolve/01187b7590c2b2d9a4317ad35570604b7f3e8267/loras/minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "latent_upscale_models/minimax_h3_latent_upscaler_3d_bf16.safetensors",
+      "size": 690592992,
+      "sha256": "4f57821f5837f32f7142b67d815606dbd7550f194e5c769f7d6c3f83b146a5e6",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/resolve/ac1ced10fad08fc720546129b2470cbc1d9979dc/minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "assets": [
+        {
+          "name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+          "size": 690592992,
+          "sha256": "4f57821f5837f32f7142b67d815606dbd7550f194e5c769f7d6c3f83b146a5e6"
+        }
+      ]
+    },
+    {
+      "group": "video",
+      "path": "vae/minimax_h3_video_vae_fp16.safetensors",
+      "size": 5207808496,
+      "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+      "license": "MiniMax-H3",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_video_vae_fp16.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "size": 27141342152,
+      "sha256": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923",
+      "license": "MiniMax-H3",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+    },
+    {
+      "group": "video",
+      "path": "vae_approx/taeh3.safetensors",
+      "size": 9791388,
+      "sha256": "f0f60fa072089997f817402098c2fd90777cb2660dd79cf5df42fc1e3e08e527",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Kijai/MiniMax-H3-TAE/resolve/bcec7bc2b0e0a277bd0d5c028605590de711bfb6/vae_approx/taeh3.safetensors",
+      "bundled": "weights/vae_approx/taeh3.safetensors"
+    },
+    {
+      "group": "subtitle",
+      "path": "sttn.pth",
+      "size": 66252587,
+      "sha256": "25b0c2c30042d82efd1893bd42ec726764262d94115393a1718f8d65d2a7817b",
+      "license": "STTN",
+      "bundled": "addons/subtitles/models/sttn.pth"
+    },
+    {
+      "group": "subtitle",
+      "path": "inpainting_lama_2025jan.onnx",
+      "size": 92591623,
+      "sha256": "7df918ac3921d3daf0aae1d219776cf0dc4e4935f035af81841b40adcf74fdf2",
+      "license": "Apache-2.0",
+      "bundled": "addons/subtitles/models/inpainting_lama_2025jan.onnx"
+    }
+  ]
+}

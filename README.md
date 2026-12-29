@@ -3,7 +3,7 @@
   <h1>comfyui自动化工作台</h1>
   <p><strong>把一部短剧从制作稿送进 ComfyUI，再按集交付成片。</strong></p>
   <p>Windows · Python 3.12 · Vue 3 · FastAPI · SQLite</p>
-  <p><a href="#start">快速启动</a>　·　<a href="#first">导入示例</a>　·　<a href="#comfy">连接 ComfyUI</a>　·　<a href="#extras">去字幕与剪辑</a>　·　<a href="#dev">开发与测试</a></p>
+  <p><a href="#start">快速启动</a>　·　<a href="#first">导入示例</a>　·　<a href="#weights">安装权重</a>　·　<a href="#comfy">连接 ComfyUI</a>　·　<a href="#extras">去字幕与剪辑</a>　·　<a href="#dev">开发与测试</a></p>
 </div>
 
 这是一套在本机运行的短剧制作工具。它把剧集、角色造型、参考图、对白、镜头和每次生成的结果放在同一项目里。比如要修改第 3 集的一句台词，可以按集找到片段，核对说话人和参考素材，再重生成该段。
@@ -55,6 +55,34 @@ py -3.12 -m venv .venv
 3. 准备正式制作稿时，可从新建项目窗口下载标准模板。在 **设置 → 文本接口** 填写服务地址、模型和密钥，测试后保存。
 4. 选择 **导入并分析全剧** 可以开始资产规划、场次绑定、分镜和提示词流程。这一步只启动文本分析。接口测试、分析和重试可能产生费用，请先核对服务商计费与额度。
 5. 选好人物造型图和参考音频后，再选择视频段入队。先检查一段的画幅、对白和参考图，再扩大批次。
+
+<a id="weights"></a>
+## 安装模型权重
+
+双击仓库根目录的 **安装模型权重.cmd**，选择要安装的模块。工具会读取本机工作台保存的 ComfyUI 路径，也能手动指定包含 `main.py` 的目录。已有文件会先校验，正确的直接复用，同名不同内容的保留原样。中断后再次执行即可续传。
+
+| 选项 | 文件数 | 所选权重合计 | 来源 |
+| --- | ---: | ---: | --- |
+| 公开组件 | 5 | 10.21 GB | 源码内含 STTN、LaMa、Kijai 预览权重，GitHub Release 提供 8B 文本编码器和 3D 放大器 |
+| 生图 | 3 | 17.28 GB | Qwen Image 2.1 主模型、VAE、8B 文本编码器 |
+| 视频 | 7 | 69.65 GB | MiniMax H3、32B 文本编码器、音频和视频 VAE、加速 LoRA、预览与放大模型 |
+| 去字幕 | 2 | 0.16 GB | 校验随源码附带的 STTN 和 LaMa |
+| 全部 | 12 | 87.09 GB | 覆盖上述各组，重复文件只计一次 |
+
+[模型附件](https://github.com/wjh14452-droid/comfyui-automation-workbench/releases/tag/weights-v1) · [来源与许可](weights/NOTICE.md) · [下载版本与 SHA-256](weights/catalog.json)
+
+GitHub 附件中的编码器分成 5 卷，工具会自动按顺序写入、逐卷校验并检查整文件。手动下载时请勿把单个分卷当作完整模型。若 GitHub 附件访问较慢，命令行加入 `--upstream` 可从对应模型发布方下载完整文件。
+
+**授权范围**　生图和视频选项还需要从上游获取 7 个权重。[Qwen 研究许可](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE) 限非商业研究或评估，商用需另行授权。[MiniMax H3 社区许可](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) 有地区和使用限制。请核对 [LoRA 来源](https://huggingface.co/Kijai/MiniMax-H3_comfy) 和相关条款，确认适用于自己的使用情形后再下载。
+
+```powershell
+# 使用本机实际的 ComfyUI 根目录
+$comfy = Read-Host "ComfyUI 目录"
+.\.venv\Scripts\python.exe tools\model_weights.py --comfy $comfy --group public
+.\.venv\Scripts\python.exe tools\model_weights.py --comfy $comfy --group all --check
+```
+
+`--check` 只做本地核对。已具备相应授权的自动化任务可选 `--group image`、`--group video` 或 `--group all` 并传入 `--authorized`。安装工具不运行模型，也不提交生成任务。权重安装完毕后，刷新 ComfyUI 模型列表，并在工作台配置工作流。
 
 <a id="comfy"></a>
 ## 连接 ComfyUI
